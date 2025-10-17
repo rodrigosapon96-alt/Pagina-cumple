@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 ¡Feliz Cumpleaños! 🎉</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin:0;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  transition: background 2s;
+}
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 0 50px rgba(0,0,0,0.3);
+  max-width: 500px;
+}
+button {
+  background: #ff4b2b;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+button:hover { background: #ff6f61; }
+.oculto { display: none; }
+#timer { font-size: 24px; font-weight: bold; margin-top: 10px; }
+
+/* Confeti */
+.confeti {
+  position: fixed;
+  top: 0;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: caer linear forwards;
+}
+@keyframes caer {
+  to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Mensaje final animado */
+@keyframes fadeInScale {
+  from { opacity:0; transform: scale(0.5) rotate(-10deg);}
+  to { opacity:1; transform: scale(1) rotate(0deg);}
+}
+#mensajeFinal { animation: fadeInScale 2s ease forwards; }
+
+/* Fuegos artificiales */
+.firework {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: explode 0.8s forwards;
+}
+@keyframes explode {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(2); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎉 ¡Feliz Cumpleaños! 🎉</h1>
+  <p>Te deseo un día lleno de alegría, risas y cosas bonitas 💫</p>
+
+  <div id="countdown">
+    <h2>Cuenta regresiva para tu sorpresa 🎁</h2>
+    <div id="timer">00:00:10</div>
+  </div>
+
+  <button id="verSorpresa">Ver sorpresa 🎁</button>
+
+  <div id="mensajeFinal" class="oculto">
+    <h2>🎈 ¡Eres una persona increíble! 🎈</h2>
+    <p>💖 Espero que todos tus deseos se cumplan 💖</p>
+    <p>✨ Nunca olvides lo especial que eres ✨</p>
+  </div>
+
+  <!-- Música de fondo -->
+  <audio id="musicaFondo" loop>
+  <source src="Rauw Alejandro - Aquel Nap ZzZz (Audio Oficial) - Rauw Alejandro (youtube) (1).mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+// ===== JS =====
+const boton = document.getElementById("verSorpresa");
+const mensaje = document.getElementById("mensajeFinal");
+const musica = document.getElementById("musicaFondo");
+const timerDiv = document.getElementById("timer");
+const body = document.body;
+
+// Música
+musica.volume = 0.5;
+musica.play().catch(()=>{ boton.addEventListener("click",()=>musica.play()); });
+
+// Fondo dinámico
+let colores = [
+  'linear-gradient(135deg,#ff9a9e,#fad0c4)',
+  'linear-gradient(135deg,#a18cd1,#fbc2eb)',
+  'linear-gradient(135deg,#fbc2eb,#a6c1ee)',
+  'linear-gradient(135deg,#fccb90,#d57eeb)',
+  'linear-gradient(135deg,#ffecd2,#fcb69f)'
+];
+let indiceColor = 0;
+setInterval(()=>{
+  body.style.background = colores[indiceColor];
+  indiceColor = (indiceColor+1) % colores.length;
+},4000);
+
+// Botón
+boton.addEventListener("click", ()=>{
+  boton.style.display = "none";
+  iniciarCuentaRegresiva(10);
+  lanzarConfetiInfinito();
+  lanzarFuegosArtificialesPro();
+});
+
+// Cuenta regresiva
+function iniciarCuentaRegresiva(segundos){
+  let tiempo = segundos;
+  const intervalo = setInterval(()=>{
+    const min = String(Math.floor(tiempo/60)).padStart(2,"0");
+    const seg = String(tiempo%60).padStart(2,"0");
+    timerDiv.textContent = `${min}:${seg}`;
+    if(tiempo<=0){
+      clearInterval(intervalo);
+      timerDiv.parentElement.style.display="none";
+      mostrarMensajeFinal();
+    }
+    tiempo--;
+  },1000);
+}
+
+// Mostrar mensaje final
+function mostrarMensajeFinal(){
+  mensaje.classList.remove("oculto");
+  mensaje.style.animation = "fadeInScale 2s ease forwards";
+}
+
+// Confeti infinito con tamaños y colores variados
+function lanzarConfetiInfinito(){
+  setInterval(()=>{
+    const c = document.createElement("div");
+    c.classList.add("confeti");
+    c.style.left = Math.random()*100+"vw";
+    c.style.width = c.style.height = (5+Math.random()*15)+"px";
+    c.style.backgroundColor = `hsl(${Math.random()*360},70%,60%)`;
+    c.style.animationDuration = (2+Math.random()*3)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }, 70);
+}
+
+// Fuegos artificiales PRO infinitos
+function lanzarFuegosArtificialesPro(){
+  setInterval(()=>{
+    const f = document.createElement("div");
+    f.classList.add("firework");
+    const size = 10+Math.random()*25;
+    f.style.width = f.style.height = size + "px";
+    f.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+    f.style.left = Math.random()*window.innerWidth + "px";
+    f.style.top = Math.random()*window.innerHeight/2 + "px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  }, 120);
+}
+</script>
+</body>
+</html>
